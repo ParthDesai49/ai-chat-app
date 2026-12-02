@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="A simple AI chat assistant. Ask any question and get an answer.">
+  <title>AI Chat Assistant</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 6l2.5 7.5L26 16l-7.5 2.5L16 26l-2.5-7.5L6 16l7.5-2.5z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">&#10022;</div>
+        <div class="brand-text">
+          <h1>AI Chat Assistant</h1>
+          <p>Ask me anything</p>
+        </div>
+      </div>
+      <button id="new-chat" class="ghost" type="button" disabled>New chat</button>
+    </header>
+
+    <main id="messages" class="messages" role="log" aria-live="polite" aria-label="Conversation" tabindex="-1">
+      <div class="thread" id="thread">
+        <section id="empty" class="empty">
+          <div class="empty-logo" aria-hidden="true">&#10022;</div>
+          <h2>How can I help you today?</h2>
+          <p>Type a question below, or try one of these:</p>
+          <div class="chips" id="chips">
+            <button type="button" class="chip">Explain how the internet works in simple words</button>
+            <button type="button" class="chip">Give me 5 quick and healthy dinner ideas</button>
+            <button type="button" class="chip">Write a short, polite email asking for a day off</button>
+            <button type="button" class="chip">Help me prepare for a job interview</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <div class="field">
+        <label for="input" class="sr-only">Your message</label>
+        <textarea id="input" rows="1" maxlength="4000" placeholder="Type your message&hellip;" enterkeyhint="send"></textarea>
+        <button id="send" class="send" type="submit" aria-label="Send message" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="hint">
+        <span id="count" class="count"></span>
+        <span>AI can make mistakes. Check important info.</span>
+      </div>
+    </form>
+  </div>
+
+  <noscript><p class="noscript">This chat needs JavaScript. Please enable it and reload the page.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
